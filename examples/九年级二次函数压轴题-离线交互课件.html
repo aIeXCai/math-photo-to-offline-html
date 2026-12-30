@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二次函数压轴题｜动点 P 与定值 8</title>
+  <style>
+    :root{color-scheme:light;--ink:#142a35;--muted:#607781;--line:#dce8e9;--paper:#f5f9f8;--blue:#1660bc;--red:#b93142;--teal:#087d78;--orange:#c77720}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+    .shell{max-width:1500px;margin:auto;padding:22px 26px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}
+    .eyebrow{font-size:13px;font-weight:800;letter-spacing:.11em;color:var(--teal)}h1{margin:4px 0 0;font-size:clamp(26px,2.5vw,40px);line-height:1.2;letter-spacing:-.02em}
+    .tag{background:#e3f3ef;color:#176960;border:1px solid #b9ded4;border-radius:100px;padding:8px 14px;font-size:14px;font-weight:750;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,.85fr);gap:18px;align-items:stretch}
+    .panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px #113b4210;overflow:hidden}
+    .chart-head{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:750}.chart-head span:last-child{font-weight:500;color:var(--muted);font-size:13px}
+    svg{width:100%;height:min(68vh,690px);min-height:500px;display:block;background:#fff;touch-action:none;user-select:none}
+    .axis{stroke:#8499a0;stroke-width:1.5}.grid{stroke:#e9f0f1;stroke-width:1}.parabola{stroke:#c14b59;stroke-width:3.5;fill:none}.helper{stroke:#93a9ad;stroke-width:2;stroke-dasharray:7 7}.ad{stroke:#16807a;stroke-width:3.5}.bd{stroke:#c77720;stroke-width:3.5}.stem{stroke:#1660bc;stroke-width:2.5;stroke-dasharray:6 5}.pt{fill:#fff;stroke:var(--ink);stroke-width:2.5}.pt.variable{fill:var(--blue);stroke:#fff;stroke-width:3}.pt.derived{fill:#fff;stroke:var(--teal);stroke-width:3}.point-label{font:700 19px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5}.axis-label{font:14px system-ui,sans-serif;fill:#6b8189}.drag-hit{fill:transparent;cursor:grab}.drag-hit:active{cursor:grabbing}
+    .side{padding:22px;display:flex;flex-direction:column;gap:18px}.problem{font-size:17px;line-height:1.75;margin:0}.problem strong{color:var(--blue)}.controls{padding:16px;background:#f2f8f9;border:1px solid #d9e8e9;border-radius:14px}.controls label{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}.controls output{font-size:21px;color:var(--blue);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);height:30px;cursor:pointer}.range-end{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}button{font:700 15px system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--ink);color:#fff}button.secondary{background:#e4f0f0;color:#205d5a}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #80b9f0;outline-offset:2px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}.metric b{display:block;font-size:13px;color:var(--muted)}.metric span{font-size:clamp(23px,2.2vw,32px);font-weight:850;font-variant-numeric:tabular-nums}.metric.total{background:#fff2f2;border-color:#f1c5c9;color:var(--red)}.metric.total b{color:#9f3443}
+    .hint{font-size:14px;color:var(--muted);line-height:1.5}.answer{border-top:1px solid var(--line);padding-top:16px}.answer[hidden]{display:none}.answer h2{font-size:21px;margin:0 0 8px}.answer p{font-size:15px;line-height:1.7;margin:6px 0}.answer .conclusion{font-size:22px;color:var(--red);font-weight:850}.footer{color:var(--muted);font-size:12px;margin-top:14px}
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.side{padding:18px}svg{height:56vh;min-height:430px}.problem{font-size:16px}}
+    @media print{body{background:#fff}.shell{padding:0}.panel{box-shadow:none}.actions,.hint,.tag{display:none}svg{height:530px}.answer[hidden]{display:block}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div><div class="eyebrow">九年级数学 · 二次函数</div><h1>动点 P 移动时，EM + EN 会变吗？</h1></div><div class="tag">单文件 · 断网可用</div></header>
+    <div class="layout">
+      <section class="panel" aria-label="交互图形"><div class="chart-head"><span>拖动蓝色点 P 观察图形</span><span>抛物线 y = −x² + 2x + 3</span></div><svg id="chart" viewBox="0 0 760 670" role="img" aria-label="二次函数与动点几何图"></svg></section>
+      <section class="panel side">
+        <p class="problem">抛物线交 x 轴于 A(−1, 0)、B(3, 0)，顶点为 F。E 是 F 在 x 轴上的垂足。<strong>P 在线段 BE 内移动</strong>，过 P 作竖线交抛物线于 D。AD、BD 分别交对称轴于 M、N。<br><strong>EM + EN 是否为定值？</strong></p>
+        <div class="controls"><label for="slider"><span>P 的横坐标</span><output id="tValue">2.00</output></label><input id="slider" type="range" min="1.05" max="2.95" value="2" step="0.01" aria-label="调整动点 P 的横坐标"><div class="range-end"><span>E 附近 1.05</span><span>B 附近 2.95</span></div><div class="actions"><button id="play" type="button">▶ 自动演示</button><button id="reset" class="secondary" type="button">回到中点</button><button id="reveal" class="secondary" type="button" aria-expanded="false">显示推导</button></div></div>
+        <div class="metrics" aria-live="polite"><div class="metric"><b>EM</b><span id="em">2.00</span></div><div class="metric"><b>EN</b><span id="en">6.00</span></div><div class="metric total"><b>EM + EN</b><span id="sum">8.00</span></div></div>
+        <div class="hint">拖动图中的 P，也可以拉滑块或按键盘方向键。答案先隐藏，适合投屏时让学生观察后再揭示。</div>
+        <div id="answer" class="answer" hidden><h2>为什么一直等于 8？</h2><p>设 P(t, 0)，其中 1 &lt; t &lt; 3，则 D(t, −t² + 2t + 3)。</p><p>AD 与对称轴 x = 1 交于 M，算得 M(1, 6 − 2t)，所以 EM = 6 − 2t。</p><p>BD 与对称轴交于 N，算得 N(1, 2t + 2)，所以 EN = 2t + 2。</p><p class="conclusion">EM + EN = (6 − 2t) + (2t + 2) = 8。</p></div>
+      </section>
+    </div>
+    <div class="footer">本课件为纯 HTML/SVG/JavaScript，复制单个文件即可使用；不需要 GeoGebra，也不需要网络。</div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const svg = document.getElementById('chart');
+      const slider = document.getElementById('slider');
+      const tValue = document.getElementById('tValue');
+      const emOut = document.getElementById('em');
+      const enOut = document.getElementById('en');
+      const sumOut = document.getElementById('sum');
+      const play = document.getElementById('play');
+      const answer = document.getElementById('answer');
+      const reveal = document.getElementById('reveal');
+      const X = x => 140 + 100 * x;
+      const Y = y => 600 - 65 * y;
+      const f = x => -x * x + 2 * x + 3;
+      const atX = (a, b, x) => ({x, y: a.y + (x - a.x) * (b.y - a.y) / (b.x - a.x)});
+      const clamp = x => Math.max(1.05, Math.min(2.95, x));
+      const fmt = x => x.toFixed(2);
+      let t = 2, dragging = false, playing = false, lastFrame = 0, direction = 1;
+      const point = (name, p, kind = '', dx = 10, dy = -10) => `<circle class="pt ${kind}" cx="${X(p.x)}" cy="${Y(p.y)}" r="7"/><text class="point-label" x="${X(p.x)+dx}" y="${Y(p.y)+dy}">${name}</text>`;
+      function render() {
+        const A = {x:-1,y:0}, B = {x:3,y:0}, C = {x:0,y:3}, F = {x:1,y:4}, E = {x:1,y:0};
+        const P = {x:t,y:0}, D = {x:t,y:f(t)};
+        const M = atX(A,D,1), N = atX(B,D,1);
+        const em = Math.hypot(M.x-E.x,M.y-E.y), en = Math.hypot(N.x-E.x,N.y-E.y);
+        let grid = '';
+        for(let x=-1;x<=7;x++) grid += `<line class="grid" x1="0" y1="${Y(x)}" x2="760" y2="${Y(x)}"/>`;
+        for(let x=-1;x<=5;x++) grid += `<line class="grid" x1="${X(x)}" y1="0" x2="${X(x)}" y2="670"/>`;
+        let curve = '';
+        for(let x=-1.7;x<=3.75;x+=0.04) curve += `${curve?' L':'M'}${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`;
+        svg.innerHTML = `<defs><clipPath id="plot"><rect x="0" y="0" width="760" height="670"/></clipPath></defs><g clip-path="url(#plot)">${grid}<line class="axis" x1="0" y1="${Y(0)}" x2="760" y2="${Y(0)}"/><line class="axis" x1="${X(0)}" y1="0" x2="${X(0)}" y2="670"/><text class="axis-label" x="740" y="${Y(0)-8}">x</text><text class="axis-label" x="${X(0)+10}" y="18">y</text><path class="parabola" d="${curve}"/><line class="helper" x1="${X(1)}" y1="0" x2="${X(1)}" y2="670"/><line class="stem" x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(D.y)}"/><line class="ad" x1="${X(A.x)}" y1="${Y(A.y)}" x2="${X(D.x)}" y2="${Y(D.y)}"/><line class="bd" x1="${X(B.x)}" y1="${Y(B.y)}" x2="${X(N.x)}" y2="${Y(N.y)}"/>${point('A',A,'',-23,-10)}${point('B',B)}${point('C',C,'',-25,-10)}${point('F',F,'',9,-12)}${point('E',E,'',-20,26)}${point('D',D,'derived',10,-11)}${point('M',M,'derived',-25,5)}${point('N',N,'derived',11,4)}${point('P',P,'variable',-3,27)}<circle class="drag-hit" data-drag="p" cx="${X(t)}" cy="${Y(0)}" r="28"/></g>`;
+        tValue.value = fmt(t); slider.value = fmt(t); emOut.textContent = fmt(em); enOut.textContent = fmt(en); sumOut.textContent = fmt(em+en);
+        svg.setAttribute('aria-label',`P=(${fmt(t)},0)，EM=${fmt(em)}，EN=${fmt(en)}，和为${fmt(em+en)}`);
+      }
+      function fromPointer(event) { const p = svg.createSVGPoint(); p.x = event.clientX; p.y = event.clientY; return clamp((p.matrixTransform(svg.getScreenCTM().inverse()).x - 140)/100); }
+      svg.addEventListener('pointerdown', e => { if(!e.target.closest('[data-drag]')) return; dragging = true; playing = false; play.textContent = '▶ 自动演示'; svg.setPointerCapture(e.pointerId); t = fromPointer(e); render(); });
+      svg.addEventListener('pointermove', e => { if(!dragging) return; t = fromPointer(e); render(); });
+      const endDrag = () => { dragging = false; };
+      svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+      slider.addEventListener('input', () => { t = clamp(Number(slider.value)); render(); });
+      document.getElementById('reset').addEventListener('click', () => { playing = false; play.textContent = '▶ 自动演示'; t = 2; render(); });
+      reveal.addEventListener('click', () => { answer.hidden = !answer.hidden; reveal.textContent = answer.hidden ? '显示推导' : '隐藏推导'; reveal.setAttribute('aria-expanded',String(!answer.hidden)); });
+      play.addEventListener('click', () => { playing = !playing; play.textContent = playing ? '❚❚ 暂停演示' : '▶ 自动演示'; lastFrame = 0; if(playing) requestAnimationFrame(tick); });
+      function tick(ts) { if(!playing) return; if(lastFrame) { t += direction * Math.min((ts-lastFrame)/1000,.08) * .46; if(t>=2.95){t=2.95;direction=-1} if(t<=1.05){t=1.05;direction=1} render(); } lastFrame = ts; requestAnimationFrame(tick); }
+      render();
+    })();
+  </script>
+</body>
+</html>
